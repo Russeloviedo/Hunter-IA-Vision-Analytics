@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Vision Analytics (MVP)
 
-## Getting Started
+Frontend de plataforma de analítica de video con IA (solo UI, datos mock).
 
-First, run the development server:
+Stack: Next.js (App Router) + TypeScript + Tailwind + shadcn/ui + Zustand + React Query (preparado) + recharts + lucide-react + hls.js. Formato con ESLint + Prettier.
 
+### Scripts iniciales (para recrear)
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npx create-next-app@latest vision-analytics --ts --eslint --tailwind --app --use-npm
+cd vision-analytics
+npx shadcn@latest init -y
+npx shadcn@latest add button card input select tabs dialog dropdown-menu switch slider badge table
+npm i zustand @tanstack/react-query recharts lucide-react hls.js clsx sonner
+npm i -D @types/hls.js prettier
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Ejecutar
+```bash
+npm install
+npm run dev
+```
+App en `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Rutas y features
+- `/` Dashboard con KPIs y 2 gráficas (recharts).
+- `/cameras` grid de 8–12 cámaras mock.
+- `/cameras/[id]` tabs Live/ROIs/Analytics. Live con `VideoPlayer` HLS, ROIs con `ROIEditor` (persistencia en store), Analytics con tarjetas mock.
+- `/events` tabla con filtros (tipo, severidad, cámara) y panel lateral de detalles.
+- `/alerts` feed simulado con toasts.
+- `/settings` formularios y toggles (UI).
+- `/login` UI básica.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Directorios clave
+- `app/(main)` layout con `Sidebar` y `Topbar`.
+- `components`: `CameraCard`, `VideoPlayer`, `ROIEditor`, `MiniTimeline`, `EventTable`, `EventDetailsPanel`.
+- `lib`: `types.ts`, `mock.ts`, `format.ts`.
+- `stores`: Zustand (`useCameras`, `useEvents`, `useUI`).
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Notas
+- TypeScript strict habilitado.
+- Datos 100% mock (sin backend).
+- Accesibilidad básica (foco visible, contraste, labels).
+# Hunter-IA-Vision-Analytics
